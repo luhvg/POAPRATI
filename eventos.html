@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventos e Rolês em POA — POA PRA TI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container nav-flex">
+      <a href="index.html" class="logo">
+        <span class="logo-nome">POA PRA TI</span>
+        <span class="logo-desc">Lazer acessível em Porto Alegre</span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="eventos.html" class="ativo">Eventos</a>
+        <a href="mapa.html">Mapa e Rotas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container conteudo-principal">
+    <section class="cabecalho-pagina">
+      <span class="etiqueta-hero">Guia Completo</span>
+      <h1>Eventos e lugares legais em Porto Alegre</h1>
+      <p>Rolês gratuitos e de baixo custo para aproveitar o fim de semana com os amigos sem estourar o orçamento.</p>
+    </section>
+
+    <section class="painel-busca-eventos">
+      <div class="barra-busca">
+        <input
+          type="text"
+          id="campoBusca"
+          placeholder="Buscar por nome, bairro, skate, parque, rap, cinema..."
+          oninput="filtrarLista()"
+        />
+      </div>
+
+      <div class="grupo-filtros">
+        <span class="label-filtro">Filtrar por preço:</span>
+        <button type="button" class="btn-filtro ativo" onclick="filtrarPorPreco('todos', this)">Todos</button>
+        <button type="button" class="btn-filtro" onclick="filtrarPorPreco('gratuito', this)">Gratuito</button>
+        <button type="button" class="btn-filtro" onclick="filtrarPorPreco('ate20', this)">Até R$ 20</button>
+        <button type="button" class="btn-filtro" onclick="filtrarPorPreco('ate50', this)">Até R$ 50</button>
+      </div>
+    </section>
+
+    <section class="grid-eventos" id="containerCards">
+
+      <!-- RAP IN CENA -->
+      <article class="card-role" data-preco="ate50" data-busca="rap in cena festival trap hip hop parque harmonia">
+        <div class="card-topo-img">
+          <img src="img/rap-in-cena.jpg" alt="Rap in Cena Festival" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="aviso-foto"><span>img/rap-in-cena.jpg</span></div>
+          <span class="tag-valor tag-roxo">Até R$ 50 (Social/Meia)</span>
+        </div>
+        <div class="card-corpo">
+          <span class="card-data">12 e 13/12 • Parque Harmonia</span>
+          <h3>Rap in Cena Festival</h3>
+          <p class="card-resumo">Shows de rap e trap, batalhas de MCs, skate e cultura hip-hop.</p>
+          <a href="evento1.html" class="btn-detalhes">Ver Detalhes</a>
+        </div>
+      </article>
+
+      <!-- BATALHA DO MERCADO -->
+      <article class="card-role" data-preco="gratuito" data-busca="batalha do mercado rima centro historico gratuito">
+        <div class="card-topo-img">
+          <img src="img/batalha-rima.jpg" alt="Batalha do Mercado" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="aviso-foto"><span>img/batalha-rima.jpg</span></div>
+          <span class="tag-valor tag-amarelo">Gratuito</span>
+        </div>
+        <div class="card-corpo">
+          <span class="card-data">Sábados, 18h • Largo Glênio Peres</span>
+          <h3>Batalha da Mercado</h3>
+          <p class="card-resumo">Duelos de rima improvisada na rua com acesso livre.</p>
+          <a href="evento2.html" class="btn-detalhes">Ver Detalhes</a>
+        </div>
+      </article>
+
+      <!-- PISTA DE SKATE DO IAPI -->
+      <article class="card-role" data-preco="gratuito" data-busca="pista skate park iapi passo d areia zona norte gratuito">
+        <div class="card-topo-img">
+          <img src="img/iapi.png" alt="Skate Park do IAPI" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="aviso-foto"><span>img/iapi.png</span></div>
+          <span class="tag-valor tag-amarelo">Gratuito</span>
+        </div>
+        <div class="card-corpo">
+          <span class="card-data">Todos os dias • Passo d'Areia (Zona Norte)</span>
+          <h3>Skate Park do IAPI</h3>
+          <p class="card-resumo">Uma das pistas de skate street mais famosas do país e gratuita.</p>
+          <a href="mapa.html" class="btn-detalhes btn-azul">Como Chegar</a>
+        </div>
+      </article>
+
+      <!-- ORLA DO GUAÍBA -->
+      <article class="card-role" data-preco="gratuito" data-busca="orla do guaiba trecho 3 skate basquete praia de belas gratuito">
+        <div class="card-topo-img">
+          <img src="img/orla.png" alt="Trecho 3 da Orla do Guaíba" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="aviso-foto"><span>img/orla.png</span></div>
+          <span class="tag-valor tag-amarelo">Gratuito</span>
+        </div>
+        <div class="card-corpo">
+          <span class="card-data">Fins de semana • Praia de Belas</span>
+          <h3>Orla do Guaíba — Trecho 3</h3>
+          <p class="card-resumo">Quadras de basquete 3x3, pista de skate gigante e pôr do sol sem gastar nada.</p>
+          <a href="mapa.html" class="btn-detalhes btn-azul">Como Chegar</a>
+        </div>
+      </article>
+
+      <!-- PARQUE DA REDENÇÃO & BRIQUE -->
+      <article class="card-role" data-preco="gratuito" data-busca="parque da redencao brique bom fim domingo gratuito">
+        <div class="card-topo-img">
+          <img src="img/redencao.png" alt="Parque da Redenção" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="aviso-foto"><span>img/redencao.png</span></div>
+          <span class="tag-valor tag-amarelo">Gratuito</span>
+        </div>
+        <div class="card-corpo">
+          <span class="card-data">Domingos, 9h às 17h • Bom Fim</span>
+          <h3>Parque da Redenção e Brique</h3>
+          <p class="card-resumo">Apresentações de rua, arte, feira cultural e espaço aberto para juntar os amigos.</p>
+          <a href="mapa.html" class="btn-detalhes btn-azul">Como Chegar</a>
+        </div>
+      </article>
+
+      <!-- CINEMATECA CAPITÓLIO -->
+      <article class="card-role" data-preco="ate20" data-busca="cinemateca capitolio cinema centro historico barato meia bilheteria">
+        <div class="card-topo-img">
+          <img src="img/capitolio.png" alt="Cinemateca Capitólio" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="aviso-foto"><span>img/capitolio.png</span></div>
+          <span class="tag-valor tag-azul">Até R$ 20 (Meia Estudante)</span>
+        </div>
+        <div class="card-corpo">
+          <span class="card-data">Rua Demétrio Ribeiro, 1085 • Centro</span>
+          <h3>Cinemateca Capitólio</h3>
+          <p class="card-resumo">Sessões acessíveis com meia para estudantes. Ingresso comprado na bilheteria (em dinheiro, 30 min antes).</p>
+          <a href="https://www.capitolio.org.br/programacao/" target="_blank" rel="noopener" class="btn-detalhes">Programação e Ingressos ↗</a>
+        </div>
+      </article>
+
+      <!-- CASA DE CULTURA MARIO QUINTANA -->
+      <article class="card-role" data-preco="gratuito" data-busca="casa de cultura mario quintana exposicoes centro gratuito">
+        <div class="card-topo-img">
+          <img src="img/ccmq.png" alt="Casa de Cultura Mario Quintana" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="aviso-foto"><span>img/ccmq.png</span></div>
+          <span class="tag-valor tag-amarelo">Gratuito</span>
+        </div>
+        <div class="card-corpo">
+          <span class="card-data">Terça a Domingo • Rua dos Andradas</span>
+          <h3>Casa de Cultura Mario Quintana</h3>
+          <p class="card-resumo">Exposições gratuitas, jardim suspenso e programação cultural no Centro.</p>
+          <a href="mapa.html" class="btn-detalhes btn-azul">Como Chegar</a>
+        </div>
+      </article>
+
+      <!-- USINA DO GASÔMETRO / ORLA -->
+      <article class="card-role" data-preco="gratuito" data-busca="usina do gasometro orla centro passeio gratuito">
+        <div class="card-topo-img">
+          <img src="img/gasometro.jpg" alt="Usina do Gasômetro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="aviso-foto"><span>img/gasometro.jpg</span></div>
+          <span class="tag-valor tag-amarelo">Gratuito</span>
+        </div>
+        <div class="card-corpo">
+          <span class="card-data">Fins de semana • Ponta do Gasômetro</span>
+          <h3>Usina do Gasômetro e Orla</h3>
+          <p class="card-resumo">Ponto clássico de encontro jovem para caminhar, andar de skate e curtir a vista.</p>
+          <a href="mapa.html" class="btn-detalhes btn-azul">Como Chegar</a>
+        </div>
+      </article>
+
+    </section>
+
+    <p id="mensagemVazia" class="caixa-vazia" style="display: none;">
+      Nenhum rolê encontrado com esse filtro. Clique em "Todos" para ver a lista completa.
+    </p>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-flex">
+      <div>
+        <strong>© 2026 POA PRA TI • Projeto Sesc / Turma 1B</strong>
+        <p>Criado por Luiza Vieira Joaquim e Manuella Knob de Oliveira</p>
+      </div>
+      <div class="rodape-links">
+        <a href="index.html">Início</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="mapa.html">Mapa e Rotas</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

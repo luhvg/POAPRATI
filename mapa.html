@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa e Rotas — POA PRA TI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container nav-flex">
+      <a href="index.html" class="logo">
+        <span class="logo-nome">POA PRA TI</span>
+        <span class="logo-desc">Lazer acessível em Porto Alegre</span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="mapa.html" class="ativo">Mapa e Rotas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container conteudo-principal">
+    <section class="cabecalho-pagina">
+      <span class="etiqueta-hero">Mobilidade em Porto Alegre</span>
+      <h1>Mapa e Rotas de Ônibus</h1>
+      <p>Localize os pontos de rolê da cidade e acesse os sites para consultar qual ônibus pegar e os horários.</p>
+    </section>
+
+    <!-- MAPA DE POA -->
+    <section class="bloco-mapa">
+      <iframe
+        title="Mapa de Porto Alegre"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-51.2550%2C-30.0650%2C-51.1400%2C-29.9950&layer=mapnik"
+        loading="lazy">
+      </iframe>
+      <div class="legenda-mapa">
+        <strong>Dica rápida:</strong> Use os botões <strong>+</strong> e <strong>-</strong> no mapa para localizar o Passo d'Areia (IAPI), o Centro Histórico e a Orla do Guaíba.
+      </div>
+    </section>
+
+    <!-- LINKS SITES DE ÔNIBUS -->
+    <section class="secao-rotas">
+      <h2>Onde consultar linhas e horários de ônibus</h2>
+
+      <div class="grid-rotas">
+        <article class="card-rota destaque-rota">
+          <span class="tag-valor tag-amarelo">Mais fácil de usar</span>
+          <h3>Moovit</h3>
+          <p>
+            Escolha seu local de partida e o destino para ver rotas, linhas de ônibus e opções de transporte de forma rápida.
+          </p>
+          <a href="https://moovitapp.com/pt-br" target="_blank" rel="noopener" class="btn-detalhes">
+            Abrir Rotas no Moovit ↗
+          </a>
+        </article>
+
+        <article class="card-rota">
+          <span class="tag-valor tag-azul">Site Oficial POA</span>
+          <h3>EPTC — Prefeitura de Porto Alegre</h3>
+          <p>
+            Portal oficial com tabelas de horários, itinerários das linhas municipais e avisos de trânsito em dias de eventos.
+          </p>
+          <a href="https://prefeitura.poa.br/eptc" target="_blank" rel="noopener" class="btn-detalhes btn-azul">
+            Acessar Site da EPTC ↗
+          </a>
+        </article>
+
+        <article class="card-rota">
+          <span class="tag-valor tag-roxo">Passagem & Estudante</span>
+          <h3>Cartão TRI Porto Alegre</h3>
+          <p>
+            Consulte os valores atualizados das passagens, regras de integração entre ônibus e informações sobre meia-passagem escolar.
+          </p>
+          <a href="https://www.tripoa.net.br/" target="_blank" rel="noopener" class="btn-detalhes btn-azul">
+            Acessar Site do TRI ↗
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-flex">
+      <div>
+        <strong>© 2026 POA PRA TI • Projeto Sesc / Turma 1B</strong>
+        <p>Criado por Luiza Vieira Joaquim e Manuella Knob de Oliveira</p>
+      </div>
+      <div class="rodape-links">
+        <a href="index.html">Início</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="mapa.html">Mapa e Rotas</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
